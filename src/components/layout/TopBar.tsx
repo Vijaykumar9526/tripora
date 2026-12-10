@@ -22,8 +22,6 @@ interface TopBarProps {
   destinations: Destination[];
   trips: Trip[];
   onOpenMobileNav: () => void;
-  onLoadSampleData?: () => void;
-  loadingSample?: boolean;
   onSignOut?: () => void;
 }
 
@@ -32,8 +30,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   destinations,
   trips,
   onOpenMobileNav,
-  onLoadSampleData,
-  loadingSample = false,
   onSignOut,
 }) => {
   const navigate = useNavigate();
@@ -322,20 +318,6 @@ export const TopBar: React.FC<TopBarProps> = ({
                     <Icon name="edit" size={16} />
                     <span>Edit profile</span>
                   </button>
-                  {onLoadSampleData && (
-                    <button
-                      type="button"
-                      disabled={loadingSample}
-                      onClick={() => {
-                        setMenuOpen(false);
-                        onLoadSampleData();
-                      }}
-                      className="mt-0.5 flex w-full items-center gap-2 rounded-control px-2.5 py-2 text-left text-xs font-semibold text-brand-dark hover:bg-brand-mint-soft disabled:opacity-60"
-                    >
-                      <Icon name="dataset" size={16} />
-                      <span>{loadingSample ? 'Loading sample data...' : 'Load sample data'}</span>
-                    </button>
-                  )}
                   {onSignOut && (
                     <button
                       type="button"

@@ -3,14 +3,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
-import { ToastProvider, useToast } from './components/ui/Toast';
+import { ToastProvider } from './components/ui/Toast';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { buildMockTrips, getActiveOrNextTrip, MOCK_PROFILE } from './lib/dataHelpers';
 import {
   useDestinations,
   useTrips,
 } from './lib/queries';
-import { isSupabaseConfigured, supabase } from './lib/supabase';
+import { isSupabaseConfigured } from './lib/supabase';
 import { deriveTripPhase, getKolkataTodayISO } from './lib/format';
 import { ComparePage } from './pages/ComparePage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -30,8 +30,6 @@ const queryClient = new QueryClient({
 
 const AuthenticatedApp: React.FC = () => {
   const { profile, signOut } = useAuth();
-  const { showToast } = useToast();
-  const [loadingSample, setLoadingSample] = React.useState(false);
 
   const destsQuery = useDestinations();
   const tripsQuery = useTrips();
@@ -46,17 +44,6 @@ const AuthenticatedApp: React.FC = () => {
   );
   const activeOrNext = getActiveOrNextTrip(rawTrips);
 
-  const handleLoadSampleData = async () => {
-    if (!supabase) return;
-    setLoadingSample(true);
-    const { data, error } = await supabase.rpc('load_sample_data');
-    setLoadingSample(false);
-    if (error) { showToast(error.message, 'error'); return; }
-    const result = data as { seeded?: boolean; message?: string } | null;
-    showToast(result?.message ?? 'Sample data loaded.', result?.seeded ? 'success' : 'info');
-    void queryClient.invalidateQueries();
-  };
-
   return (
     <AppShell
       profile={isSupabaseConfigured ? profile : MOCK_PROFILE}
@@ -64,8 +51,6 @@ const AuthenticatedApp: React.FC = () => {
       trips={rawTrips}
       hasLiveTrip={hasLiveTrip}
       defaultTripId={activeOrNext?.id ?? null}
-      onLoadSampleData={handleLoadSampleData}
-      loadingSample={loadingSample}
       onSignOut={signOut}
     >
       <Routes>

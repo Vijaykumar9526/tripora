@@ -10,8 +10,6 @@ interface AppShellProps {
   trips: Trip[];
   hasLiveTrip: boolean;
   defaultTripId: string | null;
-  onLoadSampleData?: () => void;
-  loadingSample?: boolean;
   onSignOut?: () => void;
 }
 
@@ -22,8 +20,6 @@ export const AppShell: React.FC<AppShellProps> = ({
   trips,
   hasLiveTrip,
   defaultTripId,
-  onLoadSampleData,
-  loadingSample,
   onSignOut,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -50,8 +46,6 @@ export const AppShell: React.FC<AppShellProps> = ({
           destinations={destinations}
           trips={trips}
           onOpenMobileNav={() => setMobileOpen(true)}
-          onLoadSampleData={onLoadSampleData}
-          loadingSample={loadingSample}
           onSignOut={onSignOut}
         />
         <main
